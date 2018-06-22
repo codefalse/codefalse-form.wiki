@@ -18,11 +18,15 @@ var codefalseInput = $('#codefalse-input').codefalseInput({
 });
 ```
 ### 参数配置(Options)
-Key|Value
------
-fsfas|fsfdsf
-1. key-value分别对应搜索结果，key为选择某一项对应的值，value为搜索结果中一个或者多个字段组合的显示项，多个字段用separator分割。默认见下代码段。
-2. ajax配置决定是否默认发送ajax请求数据，默认不发送ajax请求，只有配置url才会发送ajax请求。
+- placeholder: string，输入框提示信息
+- key: string，渲染数据有关，将渲染的数据中对应的字段值作为单选value
+- value: array，渲染数据有关，将渲染的数据中对应的所有字段值作为单选的text
+- separator: string, default: '-'，渲染数据有关，将配置value中所有字段值分割显示
+- delay: number, default: 200, 单位毫秒，避免搜索文本输入时，input事件返回过于频繁导致的ajax请求频繁
+- ajax: object，ajax请求有关参数
+    1. type: string, default: 'GET'
+    2. url: string，ajax请求路径，如果url没有配置，默认将不发送ajax请求。
+- 配置示例
 ```js
 {
     placeholder: 'Please search...',
@@ -36,20 +40,17 @@ fsfas|fsfdsf
     },
 }
 ```
-- 文本输入回调函数callback
+### 回调函数（callback）
 回调函数返回文本输入框实时变化值。
-- 初始化
-初始化文本搜索输入组件默认不需要调用init方法。
+### 使用方法
+- init(): 默认执行初始化方法。无特殊需求避免显式调用
 ```js
 $('#codefalse-input').codefalseInput(options[, callback]).init();
 ```
-- 组件适配器方法(adapter)
+- adapter(array): 适配数据方法，如果自己请求数据，需要显式调用adapter方法渲染数据到组件，使用组件内部异步请求，无需调用。
 ```js
-$('#codefalse-input').codefalseInput(options[, callback]).adapter(data);
-```
-适配器是将数据渲染到组件选择列表，数据格式为：
-```js
-[
+$('#codefalse-input').codefalseInput(options[, callback]).adapter([
   {id: 1, name: 'codefalseinput'}
-]
+]);
 ```
+### ChangeLog
