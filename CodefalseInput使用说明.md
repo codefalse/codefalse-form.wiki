@@ -54,3 +54,6 @@ $('#codefalse-input').codefalseInput(options[, callback]).adapter([
 ]);
 ```
 ### ChangeLog
+- v1.1.0
+1. 支持点击Enter键，默认选择第一行
+2. 优化文本输入请求，加入delay控制
