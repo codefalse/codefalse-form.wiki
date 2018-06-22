@@ -26,6 +26,7 @@ var codefalseInput = $('#codefalse-input').codefalseInput({
     key: 'id',
     value: ['name'],
     separator: '-',
+    delay: 200,
     ajax: {
        type: 'GET',
        url: ''
