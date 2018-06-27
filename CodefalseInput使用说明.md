@@ -53,8 +53,14 @@ $('#codefalse-input').codefalseInput(options[, callback]).adapter([
   {id: 1, name: 'codefalseinput'}
 ]);
 ```
+- reset([key, value])：重置codefalseInput文本输入搜索框和对应的隐藏值。
+- show()：展示codefalseInput文本输入搜索框
+- hide()：隐藏codefalseInput文本输入搜索框
 ### ChangeLog
 [下载](https://github.com/codefalse/codefalse-form/releases)
+- v1.2.0
+1. 增加重置(reset),显示(show),隐藏(hide)方法
+2. 修复文本框从有到无之后，不触发搜索框下值的回调函数
 - v1.1.0
 1. 支持点击Enter键，默认选择第一行
 2. 优化文本输入请求，加入delay控制
